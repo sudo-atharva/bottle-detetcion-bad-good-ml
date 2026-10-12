@@ -1,8 +1,12 @@
 @echo off
 cd /d "%~dp0"
-where python >nul 2>nul || (echo Python not found. Install Python 3.10+ from python.org, tick "Add to PATH". & pause & exit /b 1)
-
-if not exist .venv python -m venv .venv
+rem uv fetches Python 3.11.15 (python.org has no Windows installer for 3.11 security releases)
+where uv >nul 2>nul || (
+    powershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"
+    set "PATH=%USERPROFILE%\.local\bin;%PATH%"
+)
+uv python install 3.11.15 || (echo Python 3.11.15 install failed. & pause & exit /b 1)
+if not exist .venv uv venv --seed --python 3.11.15 .venv
 call .venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 
