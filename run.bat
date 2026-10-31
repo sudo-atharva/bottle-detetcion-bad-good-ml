@@ -6,7 +6,7 @@ call .venv\Scripts\activate.bat
 echo 1. Train model
 echo 2. Check images
 echo 3. Live camera
-echo 4. Sorter GUI (camera + ESP32)
+echo 4. Plant GUI (camera + ESP32 control)
 set /p c=Choose 1-4:
 if "%c%"=="1" goto train
 if "%c%"=="2" goto check
