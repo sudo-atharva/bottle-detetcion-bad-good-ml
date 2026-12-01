@@ -75,6 +75,10 @@ Don't copy the `.venv` folder between PCs. Run `install.bat` on each PC.
 
 The LCD should show `Running` and the belt should start.
 
+### Web page
+
+Before uploading, set `WIFI_SSID` and `WIFI_PASS` at the top of the sketch. At boot the LCD shows `Web page at:` and an IP address; open it in a browser on the same network to see live status and Good/Bad counts, pause the belt, and reset the counts. If the ESP32 can't join your WiFi within 10 seconds, it makes its own network `BottleSorter` (password `bottle123`) and the page is at `192.168.4.1`. The page itself is the HTML in `esp32/bottle_sorter/page.h`. It has no login, so anyone on the network can pause the belt.
+
 ### Settings at the top of the sketch
 
 | Setting | Default | Change it when |
